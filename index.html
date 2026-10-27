@@ -3,178 +3,358 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#c8ff65">
-  <meta name="description" content="¡María Fernanda y Benito celebran en Tapalpa! Del 16 al 18 de octubre de 2026. Consulta los detalles y confirma cuándo llegas.">
+  <meta name="theme-color" content="#08060a">
+  <meta name="description" content="Invitación web de Halloween. Este sábado, desde las 8:00 PM. Ven disfrazado y trae bebida y botana a gusto propio.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="María Fernanda + Benito | Birthday Weekend">
-  <meta property="og:description" content="16 — 18 OCT · Cabaña La Herradura · Tapalpa, Jalisco. ¡Estás invitado!">
-  <!-- Al publicar, sustituir og:image por la URL completa https://tu-dominio/.../portada-whatsapp.jpg -->
-  <meta property="og:image" content="assets/img/portada-whatsapp.jpg">
-  <meta property="og:image:width" content="1200">
-  <meta property="og:image:height" content="630">
-  <title>María Fernanda + Benito — Birthday Weekend</title>
-  <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+  <meta property="og:title" content="Halloween · La Noche del Terror">
+  <meta property="og:description" content="Este sábado, desde las 8:00 PM. Ven disfrazado. Trae bebida y botana a gusto propio.">
+  <title>Halloween · La Noche del Terror</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/invitacion.css">
-  <script defer src="assets/js/invitacion.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700;800;900&family=Inter:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --bg:#08060a;
+  --bg-2:#100b11;
+  --panel:#151017;
+  --panel-2:#1b131b;
+  --text:#eee5d9;
+  --muted:#c4b4ac;
+  --blood:#8e121d;
+  --blood-2:#c01f2c;
+  --ember:#ff8743;
+  --bone:#e8dece;
+  --gold:#b8915a;
+  --line:rgba(255,255,255,.1);
+  --shadow:0 18px 60px rgba(0,0,0,.55);
+  --display:'Cinzel', Georgia, serif;
+  --sans:'Inter', Arial, sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{margin:0;background:radial-gradient(circle at top,#1b1218 0%,#08060a 45%,#050407 100%);color:var(--text);font-family:var(--sans);line-height:1.5;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button,input{font:inherit}
+button{cursor:pointer}
+.skip-link{position:absolute;left:-999px;top:auto}.skip-link:focus{left:16px;top:16px;z-index:200;background:#fff;color:#000;padding:8px 12px}
+
+.fog,.embers,.crow-path,.lightning-overlay,.jump-scare,.ghost-pass,.hero::before,.hero::after,.graveyard{pointer-events:none}
+.fog{position:fixed;left:-12%;right:-12%;height:210px;z-index:0;opacity:.15;filter:blur(16px);background:radial-gradient(circle at center,rgba(255,255,255,.24),transparent 68%)}
+.fog-one{top:90px;animation:fogMove 15s linear infinite}
+.fog-two{top:42svh;animation:fogMoveReverse 18s linear infinite}
+.fog-three{bottom:40px;animation:fogMove 21s linear infinite;opacity:.2}
+.embers{position:fixed;inset:0;z-index:0;overflow:hidden}
+.embers span{position:absolute;width:9px;height:9px;border-radius:50%;background:rgba(255,141,66,.92);box-shadow:0 0 24px rgba(255,141,66,.95),0 0 42px rgba(255,102,34,.55);animation:ember 12s linear infinite;opacity:.95}
+.embers span:nth-child(1){left:8%;bottom:-10px;animation-delay:0s}.embers span:nth-child(2){left:21%;bottom:-26px;animation-delay:1.2s}.embers span:nth-child(3){left:38%;bottom:-14px;animation-delay:3.2s}.embers span:nth-child(4){left:57%;bottom:-24px;animation-delay:2.2s}.embers span:nth-child(5){left:71%;bottom:-18px;animation-delay:5s}.embers span:nth-child(6){left:84%;bottom:-14px;animation-delay:4.4s}.embers span:nth-child(7){left:93%;bottom:-32px;animation-delay:6.3s}
+.crow-path{position:fixed;inset:0;z-index:1;overflow:hidden}
+.crow{position:absolute;top:17%;left:-12%;font-size:24px;color:rgba(255,255,255,.18);animation:crowFly 14s linear infinite}.crow.two{top:25%;animation-delay:5.5s;font-size:17px;opacity:.6}.crow.three{top:13%;animation-delay:9s;font-size:20px;opacity:.4}
+.eyes{position:absolute;display:flex;gap:10px}.eyes b{width:10px;height:6px;border-radius:50%;background:#ffcf68;box-shadow:0 0 12px rgba(255,191,92,.7);animation:blink 7s infinite}
+.eyes.two b{animation-delay:1.2s}.eyes.three b{animation-delay:2.6s}
+.lightning-overlay{position:fixed;inset:0;z-index:35;background:radial-gradient(circle at 70% 18%,rgba(255,255,255,.95),rgba(255,255,255,.35) 14%,transparent 38%),linear-gradient(120deg,transparent 0 43%,rgba(255,255,255,.55) 43% 45%,transparent 45% 100%);mix-blend-mode:screen;opacity:0;transition:opacity .12s ease}
+body.flash .lightning-overlay{opacity:.92}
+.lightning-bolt{position:fixed;top:-10px;right:18%;width:180px;height:320px;z-index:36;opacity:0;clip-path:polygon(55% 0,69% 0,57% 28%,74% 28%,31% 100%,41% 53%,25% 53%);background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(226,237,255,.4));filter:drop-shadow(0 0 18px rgba(255,255,255,.85))}.lightning-bolt.left{left:12%;right:auto;top:50px;width:120px;height:260px;transform:scaleX(-1)}
+body.flash .lightning-bolt{opacity:.92}
+.jump-scare{position:fixed;inset:0;background:rgba(136,0,8,.0);z-index:34;transition:background .18s ease}.jump-scare.active{background:rgba(136,0,8,.2)}
+.ghost-pass{position:fixed;right:-220px;top:26%;z-index:28;opacity:0;filter:drop-shadow(0 0 18px rgba(255,255,255,.18))}.ghost-pass::before{content:"👻";font-size:120px}.ghost-pass.is-seen{animation:ghostPass 2.8s ease-out}
+
+.topbar{position:sticky;top:0;z-index:20;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:20px;padding:14px clamp(16px,4vw,38px);background:rgba(8,6,11,.72);backdrop-filter:blur(14px);border-bottom:1px solid rgba(255,255,255,.07)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--display);font-weight:900;font-size:26px;letter-spacing:.08em}.brand span{font-size:12px;color:var(--gold)}
+.topbar__line{text-align:center;margin:0;font-size:11px;font-family:'Space Mono',monospace;letter-spacing:.14em;color:#b8a8a0}.topbar__cta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border:1px solid rgba(255,255,255,.18);font-size:11px;letter-spacing:.16em;font-weight:800;text-transform:uppercase}
+
+main{position:relative;z-index:2}
+.hero{position:relative;min-height:100svh;padding:68px 24px 0;display:flex;align-items:center;justify-content:center;overflow:hidden;background:radial-gradient(ellipse 70% 45% at 50% 19%,rgba(84,15,18,.3),transparent 80%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 70% 18%,rgba(255,170,110,.08),transparent 22%),linear-gradient(to bottom,rgba(255,255,255,.01),rgba(0,0,0,.35))}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:180px;background:linear-gradient(to top,rgba(0,0,0,.7),transparent)}
+.hero__inner{position:relative;z-index:2;max-width:1040px;text-align:center;padding-bottom:245px}
+.hero__eyebrow{display:inline-block;margin:0 auto 22px;padding:10px 16px;font-family:var(--display);font-size:14px;letter-spacing:.2em;color:#dcc0b1;text-transform:uppercase;animation:whisper 8s linear infinite}
+.hero__tagline{margin:0 auto 14px;max-width:720px;font:700 11px 'Space Mono',monospace;letter-spacing:.22em;color:#a99187;text-transform:uppercase}
+.hero h1{margin:0;display:flex;flex-direction:column;gap:3px;align-items:center;text-transform:uppercase}
+.hero h1 span,.hero h1 b,.hero h1 strong{display:block}
+.hero h1 span{font-family:var(--display);font-size:clamp(30px,4.7vw,58px);letter-spacing:.28em;color:#a79992}
+.hero h1 b{font-family:var(--display);font-weight:700;font-size:clamp(24px,3.3vw,38px);letter-spacing:.32em;color:#c7bbb0}
+.hero h1 strong{position:relative;font-family:var(--display);font-weight:900;font-size:clamp(72px,13vw,172px);line-height:.92;letter-spacing:.04em;color:#efe3d7;text-shadow:0 3px 0 #490e14,0 6px 0 #21080d,0 0 26px rgba(157,19,29,.54);animation:titleHaunt 9s infinite}
+.hero h1 strong::after{content:"";position:absolute;left:12%;right:12%;top:100%;height:28px;background:radial-gradient(circle at 10px 4px,var(--blood-2) 0 5px,transparent 6px),radial-gradient(circle at 38px 4px,var(--blood-2) 0 6px,transparent 7px),radial-gradient(circle at 71px 4px,var(--blood-2) 0 5px,transparent 6px),linear-gradient(180deg,var(--blood-2),var(--blood));clip-path:polygon(0 0,100% 0,100% 18%,90% 18%,86% 100%,74% 18%,66% 88%,58% 18%,48% 100%,38% 18%,30% 78%,20% 18%,12% 92%,0 18%);opacity:.9}
+.hero__lead{max-width:620px;margin:38px auto 0;color:#d0c2bb;font-size:18px;line-height:1.8}
+.hero__stamp-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;max-width:920px;margin:38px auto 0;border:1px solid rgba(129,100,91,.35);background:rgba(15,9,12,.7);box-shadow:0 16px 70px rgba(0,0,0,.7)}
+.stamp-card{padding:20px 16px;background:transparent;border-right:1px solid rgba(129,100,91,.35)}.stamp-card:last-child{border-right:0}.stamp-card small{display:block;margin-bottom:12px;font:700 10px 'Space Mono',monospace;letter-spacing:.18em;color:#ac9a91}.stamp-card strong{display:block;font-family:var(--display);font-size:clamp(19px,2.7vw,31px);line-height:1.16;letter-spacing:.09em}
+.hero__actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:36px}.hero__warning{margin:18px 0 0;color:#d9b391;font-size:14px;letter-spacing:.05em}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 22px;border:1px solid transparent;text-transform:uppercase;letter-spacing:.16em;font-weight:800;font-size:11px;transition:transform .2s ease,box-shadow .2s ease,background .2s ease}.btn:hover{transform:translateY(-2px)}.btn--blood{background:linear-gradient(180deg,var(--blood-2),var(--blood));color:#fff;box-shadow:0 8px 26px rgba(159,24,34,.4)}.btn--ghost{background:rgba(255,255,255,.03);border-color:rgba(255,255,255,.2);color:var(--bone)}.btn--bone{background:var(--bone);color:#140f12;box-shadow:0 10px 30px rgba(0,0,0,.3)}.btn--full{width:100%}
+
+.graveyard{position:absolute;left:0;right:0;bottom:0;height:360px;z-index:1;overflow:hidden}.moon{position:absolute;right:8%;top:20px;width:188px;height:188px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff6e0 0%,#efc98f 35%,#c07a47 70%,rgba(255,140,66,.15) 100%);filter:saturate(.65);box-shadow:0 0 58px rgba(175,103,74,.16)}.tower{position:absolute;bottom:70px;width:170px;background:#06050a;border-radius:14px 14px 0 0}.tower::before,.tower::after{content:"";position:absolute;background:#06050a}.tower::before{left:30px;bottom:100%;width:110px;height:86px;clip-path:polygon(50% 0,100% 100%,0 100%)}.tower::after{left:68px;bottom:calc(100% + 64px);width:34px;height:44px}.tower--left{left:4%;height:140px}.tower--right{right:2%;height:184px}.cross{position:absolute;bottom:58px;width:12px;height:74px;background:#0b0910}.cross::before{content:"";position:absolute;left:-18px;top:14px;width:48px;height:10px;background:#0b0910}.cross--one{left:16%;transform:rotate(-6deg)}.cross--two{left:28%;height:92px}.cross--three{right:26%;transform:rotate(5deg)}.graveyard .eyes.one{left:22%;bottom:96px}.graveyard .eyes.two{right:18%;bottom:110px}.graveyard .eyes.three{left:48%;bottom:86px}.graveyard::after{content:"";position:absolute;left:-2%;right:-2%;bottom:0;height:140px;background:radial-gradient(circle at 5% 120%,#19111b 0 11%,transparent 11.5%),radial-gradient(circle at 21% 120%,#171017 0 14%,transparent 14.5%),radial-gradient(circle at 42% 120%,#181117 0 13%,transparent 13.5%),radial-gradient(circle at 63% 120%,#171015 0 14%,transparent 14.5%),radial-gradient(circle at 82% 120%,#181116 0 12%,transparent 12.5%),linear-gradient(#0c0911,#0c0911);background-repeat:no-repeat;background-size:22% 100%,24% 100%,22% 100%,24% 100%,24% 100%,100% 56%;background-position:0 100%,18% 100%,39% 100%,59% 100%,79% 100%,0 100%}
+
+.section-head{max-width:1180px;margin:0 auto 42px;text-align:center}.section-head--left{text-align:left;margin-bottom:24px}.section-head span,.offering__copy>span,.warning-zone__inner>span,.rsvp-section__intro>span{display:inline-block;font:700 11px 'Space Mono',monospace;letter-spacing:.2em;color:#9e8a80;text-transform:uppercase}.section-head h2,.offering__copy h2,.warning-zone h2,.rsvp-section h2{margin:18px 0 0;font-family:var(--display);font-size:clamp(40px,6vw,78px);line-height:1.02;letter-spacing:.03em;text-transform:uppercase}.section-head h2 em,.offering__copy h2 em,.warning-zone h2 em,.rsvp-section h2 em{font-style:normal;color:var(--gold)}
+.ritual{padding:110px 24px;background:linear-gradient(180deg,#09070c,#130a0e 80%,#0b080c)}.ritual__grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}.ritual-card{position:relative;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.015));border:1px solid rgba(255,255,255,.09);min-height:250px;box-shadow:var(--shadow)}.ritual-card::before{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:linear-gradient(90deg,transparent,var(--blood-2),transparent)}.ritual-card small{display:block;font:700 10px 'Space Mono',monospace;letter-spacing:.18em;color:#b29e93}.ritual-card h3{margin:20px 0 14px;font-family:var(--display);font-size:clamp(28px,3.5vw,43px);letter-spacing:.08em;text-transform:uppercase}.ritual-card p{margin:0;color:var(--muted);line-height:1.8}.ritual-card--accent{border-color:rgba(130,17,29,.7)}
+.offering{padding:115px 24px;background:#100c13}.offering__inner{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1fr 1.1fr;gap:6%;align-items:center}.offering__symbol{min-height:430px;position:relative;display:grid;place-items:center;background:radial-gradient(circle at center,rgba(255,255,255,.02),transparent 60%)}.sigil{width:300px;height:300px;border-radius:50%;border:1px solid rgba(183,144,87,.45);box-shadow:0 0 0 22px rgba(183,144,87,.04),inset 0 0 0 18px rgba(183,144,87,.05);position:relative}.sigil::before,.sigil::after{content:"";position:absolute;inset:14%;border:1px solid rgba(183,144,87,.25);transform:rotate(45deg)}.sigil::after{inset:28%;border-radius:50%;transform:none}.candle{position:absolute;bottom:76px;width:42px;height:120px;background:linear-gradient(180deg,#f1e5cc,#bda989);box-shadow:0 0 0 2px rgba(0,0,0,.08)}.candle::before{content:"";position:absolute;left:15px;top:-18px;width:12px;height:26px;background:radial-gradient(circle at 50% 20%,#fff6d8 0%,#ffbf55 38%,#cf5d22 80%);clip-path:polygon(50% 0,100% 70%,66% 100%,33% 100%,0 70%);filter:drop-shadow(0 0 10px rgba(255,177,74,.55));animation:flicker 1.8s infinite ease-in-out}.candle--one{left:14%}.candle--two{right:14%;height:150px}.offering__copy p{max-width:560px;color:var(--muted);font-size:18px;line-height:1.8}.offering__copy strong{color:var(--bone)}.offering__copy ul{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}.offering__copy li{padding:14px 16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.09);font-weight:600;color:#e6ddd2}
+.warning-zone{padding:110px 24px;background:radial-gradient(circle at center,rgba(132,17,26,.22),transparent 65%),#100a0d;text-align:center}.warning-zone__inner{max-width:860px;margin:0 auto}.warning-zone p{max-width:560px;margin:18px auto 28px;color:#c8b9b0;line-height:1.8}
+.location{padding:100px 24px;background:#0d0a10}.location__card{max-width:1180px;margin:0 auto;padding:28px;border:1px solid rgba(255,255,255,.08);background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(255,255,255,.01));box-shadow:var(--shadow)}.location__card p{max-width:760px;margin:0 0 18px;color:#d8ccc4;font-size:18px;line-height:1.8}.location__card small{display:block;margin-top:16px;color:#8f8078;font-size:12px}
+.rsvp-section{padding:110px 24px 120px;background:linear-gradient(180deg,#120d14 0%,#09070c 100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,520px);gap:6%;max-width:1180px;margin:0 auto}.rsvp-section__intro p{max-width:430px;color:#cbbdb5;line-height:1.8;font-size:17px}.rsvp-card{padding:28px;background:var(--bone);color:#140f12;border:1px solid #cbbda8;box-shadow:0 16px 50px rgba(0,0,0,.4)}.rsvp-card__top{display:flex;justify-content:space-between;gap:16px;padding-bottom:16px;margin-bottom:20px;border-bottom:2px solid rgba(20,15,18,.14);font:700 10px 'Space Mono',monospace;letter-spacing:.12em}.rsvp-card label:not(.choice),.rsvp-card legend{display:block;margin-bottom:12px;font:700 11px 'Space Mono',monospace;letter-spacing:.12em;color:#38292d}.rsvp-card input[type=text]{width:100%;height:56px;padding:0 16px;border:1px solid #b9a89b;background:#fff;font-size:14px;font-weight:700;color:#1c1518}.rsvp-card fieldset{border:0;padding:0;margin:26px 0 18px}.choice{display:flex;gap:14px;align-items:center;padding:16px 14px;border:1px solid #bea895;background:rgba(255,255,255,.55);margin-bottom:10px;cursor:pointer;transition:background .2s ease,border-color .2s ease}.choice input{position:absolute;opacity:0;pointer-events:none}.choice__dot{flex:0 0 22px;width:22px;height:22px;border:2px solid #38292d;border-radius:50%;position:relative}.choice strong{display:block;font-size:14px;letter-spacing:.03em}.choice small{display:block;margin-top:4px;font-size:10px;color:#5d4a4f;font-weight:700;letter-spacing:.08em}.choice:has(input:checked){background:#f6e6d9;border-color:#8e171f}.choice:has(input:checked) .choice__dot::after{content:"";position:absolute;inset:4px;border-radius:50%;background:#8e171f}.form-error{color:#9f1822;font-size:12px;font-weight:800;margin:0 0 14px}
+.footer{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:22px clamp(18px,4vw,34px) 36px;color:#8e7f78;font-size:11px;font-family:'Space Mono',monospace;letter-spacing:.08em;background:#080609;border-top:1px solid rgba(255,255,255,.05)}.footer a{color:#d9ccc5}
+.modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:18px}.modal.is-open{display:grid}.modal__backdrop{position:absolute;inset:0;background:rgba(5,4,7,.78);backdrop-filter:blur(7px)}.modal__panel{position:relative;width:min(100%,520px);padding:34px 26px;background:linear-gradient(180deg,#180f14,#09070c);border:1px solid #7f1c27;box-shadow:0 24px 70px rgba(0,0,0,.65);text-align:center}.modal__tag{display:inline-block;font:700 10px 'Space Mono',monospace;letter-spacing:.18em;color:#cb9b7f;text-transform:uppercase}.modal__panel h2{margin:18px 0 16px;font-family:var(--display);font-size:clamp(34px,6vw,54px);line-height:1.04;text-transform:uppercase}.modal__panel p{margin:0 0 24px;color:#d3c8c0;line-height:1.75}.modal__close{position:absolute;top:6px;right:10px;border:0;background:none;color:#fff;font-size:34px;line-height:1}.modal__panel.shake{animation:panelShake .45s ease}
+
+@keyframes fogMove{0%{transform:translateX(-3%)}50%{transform:translateX(4%)}100%{transform:translateX(-3%)}}
+@keyframes fogMoveReverse{0%{transform:translateX(4%)}50%{transform:translateX(-3%)}100%{transform:translateX(4%)}}
+@keyframes ember{0%{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}55%{opacity:.95}85%{opacity:.68}100%{transform:translateY(-115vh) translateX(48px) scale(1.35);opacity:0}}
+@keyframes flicker{0%,100%{transform:scaleY(1) translateX(0)}25%{transform:scaleY(1.08) translateX(1px)}50%{transform:scaleY(.94) translateX(-1px)}75%{transform:scaleY(1.02) translateX(1px)}}
+@keyframes titleHaunt{0%,95%,100%{text-shadow:0 3px 0 #490e14,0 6px 0 #21080d,0 0 26px rgba(157,19,29,.54)}96%{text-shadow:2px 1px 0 #bd1a2b,-3px -1px 0 #281219,0 0 32px rgba(230,13,26,.7)}97%{text-shadow:-2px 1px 0 #b61727,3px 0 0 #281219}98%{text-shadow:0 3px 0 #490e14,0 6px 0 #21080d}}
+@keyframes whisper{0%,92%,100%{opacity:1}94%{opacity:.45}96%{opacity:.8}}
+@keyframes blink{0%,46%,50%,100%{opacity:1;transform:scaleY(1)}47%,49%{opacity:.25;transform:scaleY(.1)}}
+@keyframes crowFly{0%{transform:translateX(0) translateY(0) scale(.8)}100%{transform:translateX(120vw) translateY(-34px) scale(1.15)}}
+@keyframes ghostPass{0%{transform:translateX(0) translateY(0) scale(.8);opacity:0}12%{opacity:.18}50%{opacity:.62}88%{opacity:.1}100%{transform:translateX(-130vw) translateY(-12px) scale(1.05);opacity:0}}
+@keyframes panelShake{0%,100%{transform:translateX(0)}15%{transform:translateX(-10px)}30%{transform:translateX(9px)}45%{transform:translateX(-8px)}60%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+
+@media (max-width:980px){.topbar{grid-template-columns:auto auto;justify-content:space-between}.topbar__line{grid-column:1/-1;order:3;text-align:left}.hero__inner{padding-bottom:270px}.hero__stamp-row,.ritual__grid,.offering__inner,.rsvp-section{grid-template-columns:1fr}.offering__symbol{min-height:340px}.rsvp-section{gap:32px;padding-top:90px}.location__card,.rsvp-section{max-width:760px}.section-head,.location__card,.offering__inner,.rsvp-section{margin-left:auto;margin-right:auto}}
+@media (max-width:640px){.topbar{padding:14px 16px;gap:12px}.brand{font-size:22px}.topbar__cta{min-height:40px;padding:0 12px;font-size:10px}.topbar__line{font-size:9px;letter-spacing:.12em}.hero{padding:54px 16px 0}.hero__inner{padding-bottom:235px}.hero__eyebrow{font-size:10px;letter-spacing:.1em;line-height:1.6}.hero__tagline{font-size:9px;letter-spacing:.14em}.hero h1 span{font-size:clamp(28px,8vw,44px)}.hero h1 b{font-size:clamp(17px,4.2vw,27px)}.hero h1 strong{font-size:clamp(68px,20vw,125px)}.hero__lead{font-size:15px;line-height:1.7}.hero h1 strong::after{left:8%;right:8%;height:22px}.hero__stamp-row{gap:0}.stamp-card{padding:15px 10px}.stamp-card strong{font-size:20px}.graveyard{height:300px}.moon{right:4%;top:36px;width:124px;height:124px}.tower--left{left:-3%;height:110px;width:120px}.tower--right{right:-2%;height:140px;width:130px}.cross--one{left:12%}.cross--two{left:28%}.cross--three{right:16%}.graveyard .eyes.one{left:14%;bottom:82px}.graveyard .eyes.two{right:12%;bottom:93px}.graveyard .eyes.three{left:43%;bottom:76px}.ritual,.offering,.warning-zone,.location{padding:80px 16px}.section-head h2,.offering__copy h2,.warning-zone h2,.rsvp-section h2{font-size:clamp(34px,11vw,50px)}.ritual-card{min-height:auto;padding:22px}.offering__symbol{min-height:270px}.sigil{width:220px;height:220px}.candle{bottom:44px;transform:scale(.86)}.offering__copy p,.location__card p,.warning-zone p,.rsvp-section__intro p{font-size:15px}.location__card{padding:22px}.rsvp-section{padding:84px 16px 96px}.rsvp-card{padding:22px}.footer{flex-direction:column;align-items:flex-start;padding:20px 16px 30px}.lightning-bolt{right:8%;width:120px;height:220px}.lightning-bolt.left{left:5%;width:95px;height:200px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Ir al contenido</a>
-  <div class="topline" aria-hidden="true"><span>★</span><span>EST. 2026 / EDICIÓN TAPALPA</span><span>★</span></div>
-  <header class="nav">
-    <a class="nav__brand" href="#inicio" aria-label="María Fernanda y Benito, ir al inicio">MF<span>+</span>B <i>®</i></a>
-    <span class="nav__center">TAPALPA, JAL. &nbsp;·&nbsp; 16—18 OCT</span>
-    <a href="#confirmar" class="nav__cta">CONFIRMAR <span aria-hidden="true">↗</span></a>
+  <div class="fog fog-one" aria-hidden="true"></div>
+  <div class="fog fog-two" aria-hidden="true"></div>
+  <div class="fog fog-three" aria-hidden="true"></div>
+  <div class="embers" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="crow-path" aria-hidden="true"><span class="crow">🦇</span><span class="crow two">🦇</span><span class="crow three">🦇</span></div>
+  <div class="lightning-overlay" aria-hidden="true"></div>
+  <div class="lightning-bolt" aria-hidden="true"></div>
+  <div class="lightning-bolt left" aria-hidden="true"></div>
+  <div class="jump-scare" aria-hidden="true"></div>
+  <div class="ghost-pass" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a href="#inicio" class="brand">31 <span>OCT</span></a>
+    <p class="topbar__line">INVITACIÓN · NOCHE DE HALLOWEEN · EDICIÓN DE DISFRACES</p>
+    <a href="#confirmar" class="topbar__cta">CONFIRMAR ↗</a>
   </header>
 
   <main id="contenido">
-    <section id="inicio" class="hero section-grain" aria-labelledby="hero-title">
-      <div class="hero__decor hero__decor--top" aria-hidden="true">✳</div>
-      <div class="hero__decor hero__decor--bottom" aria-hidden="true">✳</div>
-      <div class="hero__layout wrap">
-        <div class="hero__copy reveal">
-          <div class="micro hero__eyebrow"><span class="bullet" aria-hidden="true"></span> DOS CUMPLEAÑEROS. UN PLANAZO.</div>
-          <h1 id="hero-title" class="hero__title">
-            <span>MARÍA</span>
-            <span class="hero__long">FERNANDA</span>
-            <span class="hero__amp"><em>+</em> BENITO</span>
-          </h1>
-          <p class="hero__tagline">BIRTHDAY <span>WEEKEND</span> <i aria-hidden="true">✹</i></p>
-          <div class="hero__smallrow"><span>16 — 18 OCTUBRE 2026</span><span>TAPALPA, JALISCO</span></div>
-          <a class="btn btn--ink" href="#plan">DESCUBRE EL PLAN <span aria-hidden="true">↘</span></a>
+    <section class="hero" id="inicio" aria-labelledby="hero-title">
+      <div class="hero__inner">
+        <p class="hero__eyebrow">ESTA INVITACIÓN NO DEBIÓ LLEGAR A TUS MANOS</p>
+        <p class="hero__tagline">UNA NOCHE DE TERROR, DISFRACES Y MALAS DECISIONES</p>
+        <h1 id="hero-title">
+          <span>HALLOWEEN</span>
+          <b>LA NOCHE DEL</b>
+          <strong>TERROR</strong>
+        </h1>
+        <p class="hero__lead">Este sábado, cuando caiga la noche, abre el portal de la fiesta. Ven disfrazado, trae bebida y botana a gusto propio… y procura no llegar tarde.</p>
+        <div class="hero__stamp-row">
+          <div class="stamp-card"><small>CUÁNDO</small><strong>ESTE<br>SÁBADO</strong></div>
+          <div class="stamp-card"><small>HORA</small><strong>DESDE<br>LAS 8:00</strong></div>
+          <div class="stamp-card"><small>ACCESO</small><strong>SOLO CON<br>DISFRAZ</strong></div>
         </div>
-
-        <div class="hero__visual reveal reveal--late" data-parallax>
-          <div class="hero__burst" aria-hidden="true"><svg viewBox="0 0 500 500"><path d="M250 0 286 96 369 17 362 126 468 68 427 172 499 208 389 239 495 301 385 315 442 423 336 366 328 479 264 388 205 499 188 379 74 459 117 347 8 341 102 267 0 218 111 199 39 104 146 142 151 20 226 107Z"/></svg></div>
-          <figure class="photo photo--hero">
-            <img src="assets/img/pareja.webp" alt="María Fernanda y Benito juntos, sonriendo para una fotografía" width="910" height="1200" fetchpriority="high">
-            <figcaption>LOS FESTEJADOS ♥</figcaption>
-          </figure>
-          <div class="hero__bubble" aria-hidden="true">YOU'RE<br>INVITED! <span>★</span></div>
-          <div class="hero__scribble" aria-hidden="true">♡</div>
-          <span class="hero__mini" aria-hidden="true">OCT / 2026</span>
+        <div class="hero__actions">
+          <a class="btn btn--blood" href="#ritual">VER DETALLES</a>
+          <a class="btn btn--ghost" href="#confirmar">QUIERO IR</a>
         </div>
+        <p class="hero__warning">Traer bebida y botana a gusto propio.</p>
       </div>
-      <span class="hero__bottomnote micro">DESLIZA PARA EL CHISME COMPLETO &nbsp; ↓</span>
-    </section>
-
-    <div class="ticker" aria-hidden="true"><div class="ticker__track"><span>WEEKEND DE CUMPLEAÑOS ✦ TAPALPA ✦ MF + BENITO ✦ 16—18 OCT ✦ </span><span>WEEKEND DE CUMPLEAÑOS ✦ TAPALPA ✦ MF + BENITO ✦ 16—18 OCT ✦ </span></div></div>
-
-    <section id="plan" class="weekend section-grain" aria-labelledby="plan-title">
-      <div class="wrap weekend__inner">
-        <div class="weekend__heading reveal">
-          <p class="eyebrow">01 / SAVE THE DATE <span>✴</span></p>
-          <h2 id="plan-title">TRES DÍAS.<br><em>DOS</em> CUMPLES.<br><span>UN PLAN.</span></h2>
-          <p>Nos escapamos a Tapalpa para celebrar como se debe. Tú trae las ganas de pasarla increíble.</p>
-        </div>
-        <div class="weekend__calendar reveal reveal--mid">
-          <div class="calendar__top"><span>OCTUBRE</span><span>2026 ↗</span></div>
-          <div class="calendar__big">16<span>—</span>18</div>
-          <div class="calendar__bottom">VIERNES&nbsp; · &nbsp;SÁBADO&nbsp; · &nbsp;DOMINGO</div>
-          <svg class="calendar__disco" viewBox="0 0 180 180" aria-hidden="true"><circle cx="90" cy="90" r="77"/><ellipse cx="90" cy="90" rx="29" ry="77"/><ellipse cx="90" cy="90" rx="56" ry="77"/><path d="M13 90h154M28 45h124M28 135h124M51 24h78M51 156h78"/><path d="M90 0v13"/></svg>
-          <span class="calendar__star" aria-hidden="true">✳</span>
-        </div>
-      </div>
-      <div class="wrap weekend__days reveal">
-        <div><span>VIE.</span><strong>16</strong><small>OCT</small></div>
-        <div><span>SÁB.</span><strong>17</strong><small>OCT</small></div>
-        <div><span>DOM.</span><strong>18</strong><small>OCT</small></div>
+      <div class="graveyard" aria-hidden="true">
+        <div class="moon"></div>
+        <div class="tower tower--left"></div>
+        <div class="tower tower--right"></div>
+        <div class="cross cross--one"></div>
+        <div class="cross cross--two"></div>
+        <div class="cross cross--three"></div>
+        <div class="eyes one"><b></b><b></b></div>
+        <div class="eyes two"><b></b><b></b></div>
+        <div class="eyes three"><b></b><b></b></div>
       </div>
     </section>
 
-    <section class="duo" aria-label="Los cumpleañeros">
-      <div class="wrap duo__grid">
-        <figure class="duo__photo duo__photo--one reveal">
-          <div class="duo__image"><img src="assets/img/maria-fernanda.webp" loading="lazy" alt="María Fernanda con sombrero vaquero negro" width="915" height="1200"></div>
-          <figcaption><span>01 / LA CUMPLEAÑERA</span><strong>MARÍA<br>FERNANDA</strong></figcaption>
-        </figure>
-        <div class="duo__center reveal" aria-hidden="true"><span>+</span><small>THE<br>DUO</small><svg viewBox="0 0 180 180"><path d="M90 9 107 64 166 30 128 87 174 109 116 114 129 171 87 127 40 174 55 113 4 108 55 85 17 29 75 64Z"/></svg></div>
-        <figure class="duo__photo duo__photo--two reveal reveal--mid">
-          <div class="duo__image"><img src="assets/img/benito.webp" loading="lazy" alt="Benito sentado al aire libre, con chamarra negra y mangas claras" width="1179" height="1155"></div>
-          <figcaption><span>02 / EL CUMPLEAÑERO</span><strong>BENITO</strong></figcaption>
-        </figure>
+    <section class="ritual" id="ritual">
+      <div class="section-head">
+        <span>01 / LA NOCHE</span>
+        <h2>LO QUE DEBES<br>SABER <em>ANTES</em><br>DE ENTRAR.</h2>
       </div>
-      <p class="duo__footer micro">CELEBRACIÓN OFICIAL DEL CLUB DE LOS QUE NO SE QUIEREN IR TEMPRANO ♡</p>
+      <div class="ritual__grid">
+        <article class="ritual-card"><small>CUÁNDO</small><h3>ESTE SÁBADO</h3><p>La noche queda oficialmente abierta. Solo faltas tú.</p></article>
+        <article class="ritual-card ritual-card--accent"><small>HORA</small><h3>8:00 PM</h3><p>Desde las ocho. Después de eso, cada minuto se vuelve más siniestro.</p></article>
+        <article class="ritual-card"><small>CÓDIGO</small><h3>DISFRAZ</h3><p>No es sugerencia. El terror entra mejor cuando todos colaboran.</p></article>
+      </div>
     </section>
 
-    <section id="lugar" class="place section-grain" aria-labelledby="place-title">
-      <div class="wrap place__grid">
-        <div class="place__title reveal">
-          <p class="eyebrow">02 / EL ESCENARIO <span>↗</span></p>
-          <h2 id="place-title">NOS<br>VEMOS<br><span>EN</span><br>TAPALPA<span class="place__period">.</span></h2>
-          <div class="place__star" aria-hidden="true">✷</div>
+    <section class="offering" aria-labelledby="ofrenda-title">
+      <div class="offering__inner">
+        <div class="offering__symbol" aria-hidden="true">
+          <div class="candle candle--one"></div>
+          <div class="candle candle--two"></div>
+          <div class="sigil"></div>
         </div>
-        <div class="place__card reveal reveal--mid">
-          <p class="place__label micro">LA UBICACIÓN DE LA FIESTA</p>
-          <div class="place__drawing" aria-hidden="true">
-            <svg viewBox="0 0 240 188" role="img"><path d="M18 92 120 22l102 70" fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/><path d="M44 82v85h152V82M102 166v-55h41v55M63 109h23v22H63zm95 0h23v22h-23z" fill="none" stroke="currentColor" stroke-width="9" stroke-linejoin="round"/><path d="M197 45c0-15 11-26 26-26m-15 29c0-6 6-13 14-14" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
-          </div>
-          <h3>CABAÑA LA<br>HERRADURA</h3>
-          <p>TAPALPA, JALISCO</p>
-          <a id="mapsLink" class="btn btn--pink" href="https://www.google.com/maps/search/?api=1&amp;query=Caba%C3%B1a%20La%20Herradura%20Tapalpa%20Jalisco" target="_blank" rel="noopener noreferrer">BUSCAR EN GOOGLE MAPS <span aria-hidden="true">↗</span></a>
-          <p id="mapsNote" class="place__note">La ubicación exacta se compartirá próximamente.</p>
+        <div class="offering__copy">
+          <span>02 / IMPRESCINDIBLE</span>
+          <h2 id="ofrenda-title">TRAE TU<br><em>BEBIDA</em> Y TU<br><strong>BOTANA</strong>.</h2>
+          <p>Cada quien trae lo suyo. Así la noche fluye mejor, el terror se disfruta más y nadie se queda sin provisiones.</p>
+          <ul>
+            <li>🍷 Lo que vas a tomar</li>
+            <li>🍿 Algo para botanear</li>
+            <li>🎭 Tu mejor disfraz</li>
+          </ul>
         </div>
       </div>
     </section>
 
-    <section id="regalos" class="gifts" aria-labelledby="gifts-title">
-      <div class="wrap gifts__grid">
-        <div class="gifts__art reveal" aria-hidden="true"><div class="gifts__present"><svg viewBox="0 0 360 340"><path d="M42 128h274v181H42zM27 107h305v57H27z" fill="#fd7eb2" stroke="currentColor" stroke-width="10" stroke-linejoin="round"/><path d="M151 108v202h56V108" fill="#c8ff65" stroke="currentColor" stroke-width="9"/><path d="M177 109C68 78 100 0 148 30c22 14 29 54 29 79Zm4 0C292 78 258 0 211 30c-22 14-30 54-30 79Z" fill="none" stroke="currentColor" stroke-width="11" stroke-linejoin="round"/></svg></div><span class="gifts__spark gifts__spark--a">✦</span><span class="gifts__spark gifts__spark--b">✳</span><span class="gifts__spark gifts__spark--c">✹</span></div>
-        <div class="gifts__copy reveal reveal--mid">
-          <p class="eyebrow">03 / PARA LOS DETALLISTAS <span>♡</span></p>
-          <h2 id="gifts-title">¿Y EL<br><span>REGALITO</span><br>QUÉ?</h2>
-          <p>Obvio hay mesa de regalos. Pero primero necesitamos saber algo MUY importante: ¿a cuál de los dos vas a consentir?</p>
-          <div class="gifts__linkbox">
-            <strong>MESA DE REGALOS · EDICIÓN MUY EXCLUSIVA</strong>
-            <span class="gifts__store">LIVERPOOL<span class="gifts__wink" aria-hidden="true">*</span></span>
-            <button id="giftStart" type="button" class="btn btn--outline" aria-expanded="false" aria-controls="giftGame">VER MESA DE REGALOS <span aria-hidden="true">↗</span></button>
-            <div id="giftGame" class="gifts__game" hidden>
-              <p class="gifts__question">¿A QUIÉN LE VAS A REGALAR? <span aria-hidden="true">👀</span></p>
-              <div class="gifts__choices" role="group" aria-label="Elige al cumpleañero consentido">
-                <button type="button" class="gifts__choice gifts__choice--mf" data-gift-person="mf" aria-pressed="false">A MARÍA FERNANDA <span aria-hidden="true">♡</span></button>
-                <button type="button" class="gifts__choice gifts__choice--benito" data-gift-person="benito" aria-pressed="false">A BENITO <span aria-hidden="true">✳</span></button>
-              </div>
-              <div id="giftReaction" class="gifts__reaction" role="status" aria-live="polite" aria-atomic="true" hidden>
-                <span id="giftReactionTag" class="gifts__reaction-tag"></span>
-                <p id="giftReactionText" class="gifts__reaction-main"></p>
-                <p id="giftJealousText" class="gifts__reaction-jealous"></p>
-              </div>
-            </div>
-          </div>
-        </div>
+    <section class="warning-zone">
+      <div class="warning-zone__inner">
+        <span>03 / ADVERTENCIA</span>
+        <h2>¿PIENSAS LLEGAR<br><em>SIN DISFRAZ?</em></h2>
+        <p>Presiona el botón si quieres descubrir qué tan mal puede terminar esa decisión.</p>
+        <button class="btn btn--bone" id="noCostume" type="button">VOY SIN DISFRAZ</button>
       </div>
     </section>
 
-    <section id="confirmar" class="rsvp section-grain" aria-labelledby="rsvp-title">
-      <div class="wrap rsvp__grid">
-        <div class="rsvp__intro reveal">
-          <p class="eyebrow">04 / LO MÁS IMPORTANTE <span>✳</span></p>
-          <h2 id="rsvp-title">¿TE<br>VEMOS<br><span>ALLÁ?</span></h2>
-          <p>Confirma tu asistencia y dinos qué día llegas. Así armamos el plan.</p>
-          <span class="rsvp__doodle" aria-hidden="true">↗</span>
-        </div>
-        <form id="rsvpForm" class="rsvp__form reveal reveal--mid" novalidate>
-          <div class="rsvp__formtop"><span>MF + BENITO</span><span>RSVP / 2026</span></div>
-          <label class="rsvp__label" for="guestName">01 — ¿CÓMO TE LLAMAS?</label>
-          <input id="guestName" name="nombre" type="text" autocomplete="name" maxlength="70" placeholder="ESCRIBE TU NOMBRE" required>
-          <fieldset>
-            <legend class="rsvp__label">02 — ¿QUÉ DÍA LLEGAS?</legend>
-            <div class="rsvp__options">
-              <label class="option"><input type="radio" name="llegada" value="viernes" required><span class="option__check" aria-hidden="true"></span><span><strong>VIERNES 16</strong><small>¡DESDE EL INICIO!</small></span></label>
-              <label class="option"><input type="radio" name="llegada" value="sabado"><span class="option__check" aria-hidden="true"></span><span><strong>SÁBADO 17</strong><small>¡ME UNO A LA FIESTA!</small></span></label>
-              <label class="option"><input type="radio" name="llegada" value="no"><span class="option__check" aria-hidden="true"></span><span><strong>NO PODRÉ IR</strong><small>LOS CELEBRO A DISTANCIA ♡</small></span></label>
-            </div>
-          </fieldset>
-          <p id="rsvpError" class="rsvp__error" role="alert" hidden></p>
-          <button type="submit" class="btn btn--submit">CONFIRMAR POR WHATSAPP <span aria-hidden="true">↗</span></button>
-          <p id="rsvpHint" class="rsvp__hint">Se abrirá WhatsApp con tu mensaje listo para enviar.</p>
-        </form>
+    <section class="location">
+      <div class="section-head section-head--left">
+        <span>04 / UBICACIÓN</span>
+        <h2>EL LUGAR DEL<br>ENCUENTRO<br><em>TE ESPERA.</em></h2>
       </div>
+      <div class="location__card">
+        <p id="placeDescription">La ubicación se compartirá con quienes se atrevan a formar parte de esta noche.</p>
+        <a id="mapLink" class="btn btn--ghost" href="#confirmar" target="_blank" rel="noopener noreferrer" hidden>VER UBICACIÓN ↗</a>
+        <small>El botón abre una búsqueda de la dirección en Google Maps; verifica el punto antes de iniciar tu ruta.</small>
+      </div>
+    </section>
+
+    <section class="rsvp-section" id="confirmar">
+      <div class="rsvp-section__intro">
+        <span>05 / RSVP</span>
+        <h2>CONFIRMA<br>SI TE VEMOS<br><em>EN LA NOCHE.</em></h2>
+        <p>Tu respuesta abrirá WhatsApp con un mensaje listo. No se envía automáticamente.</p>
+      </div>
+      <form class="rsvp-card" id="rsvp" novalidate>
+        <div class="rsvp-card__top"><span>HALLOWEEN RSVP</span><span>31.10.26</span></div>
+        <label for="guestName">01 — ¿CÓMO TE LLAMAS?</label>
+        <input id="guestName" name="nombre" type="text" maxlength="70" autocomplete="name" placeholder="ESCRIBE TU NOMBRE" required>
+        <fieldset>
+          <legend>02 — ¿VAS A VENIR?</legend>
+          <label class="choice">
+            <input type="radio" name="asistencia" value="si" required>
+            <span class="choice__dot" aria-hidden="true"></span>
+            <span><strong>SÍ, AHÍ ESTARÉ</strong><small>CON DISFRAZ Y GANAS DE FIESTA.</small></span>
+          </label>
+          <label class="choice">
+            <input type="radio" name="asistencia" value="no">
+            <span class="choice__dot" aria-hidden="true"></span>
+            <span><strong>NO PODRÉ IR</strong><small>ESTA VEZ ME QUEDO EN EL MUNDO DE LOS VIVOS.</small></span>
+          </label>
+        </fieldset>
+        <p id="formError" class="form-error" role="alert" hidden></p>
+        <button type="submit" class="btn btn--blood btn--full">CONFIRMAR POR WHATSAPP</button>
+      </form>
     </section>
   </main>
 
-  <footer class="footer"><div class="wrap footer__inner"><a href="#inicio" class="footer__brand">MF <span>+</span> B</a><div><p>HECHO PARA CELEBRAR ♡</p><span>TAPALPA · OCTUBRE 2026</span></div><a href="#inicio" class="footer__top">VOLVER ARRIBA ↑</a></div></footer>
+  <footer class="footer">
+    <a href="#inicio">VOLVER ARRIBA ↑</a>
+    <span>HALLOWEEN · NOCHE DE DISFRACES · 2026</span>
+  </footer>
+
+  <div class="modal" id="prank" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="prankTitle">
+    <div class="modal__backdrop" data-close></div>
+    <div class="modal__panel" id="prankPanel">
+      <button class="modal__close" id="closePrank" type="button" aria-label="Cerrar">×</button>
+      <span class="modal__tag">ACCESO RESTRINGIDO</span>
+      <h2 id="prankTitle">ERROR:<br>ENTIDAD NO DISFRAZADA.</h2>
+      <p id="prankMessage">La oscuridad ha detectado una intención sospechosa.</p>
+      <button class="btn btn--blood" id="retryCostume" type="button">ENTENDIDO, SÍ ME DISFRAZO</button>
+    </div>
+  </div>
+
+  <script>
+'use strict';
+const CONFIG={whatsappNumber:'523310725759',placeName:'Ganaderos 5066, La Estancia, Zapopan, Jalisco',googleMapsUrl:'https://www.google.com/maps/search/?api=1&query=Ganaderos%205066%2C%20La%20Estancia%2C%20Zapopan%2C%20Jalisco'};
+const placeDescription=document.getElementById('placeDescription');
+const mapLink=document.getElementById('mapLink');
+if(placeDescription&&CONFIG.placeName.trim()) placeDescription.textContent=CONFIG.placeName.trim();
+if(mapLink&&/^https:\/\//i.test(CONFIG.googleMapsUrl.trim())){mapLink.href=CONFIG.googleMapsUrl.trim();mapLink.hidden=false;}
+
+const prank=document.getElementById('prank');
+const noCostume=document.getElementById('noCostume');
+const closePrank=document.getElementById('closePrank');
+const retryCostume=document.getElementById('retryCostume');
+const prankMessage=document.getElementById('prankMessage');
+const prankPanel=document.getElementById('prankPanel');
+const jumpScare=document.querySelector('.jump-scare');
+const ghostPass=document.querySelector('.ghost-pass');
+const warnings=[
+  'La casa te ha visto… y no aprueba que llegues sin disfraz.',
+  'Se detectó una presencia sospechosa. Motivo: demasiado normal para esta noche.',
+  'Ni los fantasmas se presentan así. Vuelve con algo más aterrador.',
+  'Acceso denegado. El terror exige un mínimo de compromiso estético.',
+  'Último aviso: ponte un disfraz o acepta las consecuencias.'
+];
+let lastWarning=-1;
+function lightningBurst(times=2, interval=120){
+  let count=0;
+  const burst=()=>{
+    document.body.classList.add('flash');
+    setTimeout(()=>document.body.classList.remove('flash'),85);
+    count+=1;
+    if(count<times) setTimeout(burst, interval);
+  };
+  burst();
+}
+function triggerGhost(){
+  if(!ghostPass) return;
+  ghostPass.classList.remove('is-seen');
+  void ghostPass.offsetWidth;
+  ghostPass.classList.add('is-seen');
+}
+function scarePulse(){
+  jumpScare.classList.add('active');
+  prankPanel.classList.remove('shake');
+  void prankPanel.offsetWidth;
+  prankPanel.classList.add('shake');
+  setTimeout(()=>jumpScare.classList.remove('active'),220);
+}
+function openPrank(){
+  let index;
+  do{index=Math.floor(Math.random()*warnings.length);}while(warnings.length>1&&index===lastWarning);
+  lastWarning=index;
+  prankMessage.textContent=warnings[index];
+  lightningBurst(3,110);
+  scarePulse();
+  prank.classList.add('is-open');
+  prank.setAttribute('aria-hidden','false');
+  document.body.style.overflow='hidden';
+  closePrank.focus();
+}
+function closeModal(){
+  prank.classList.remove('is-open');
+  prank.setAttribute('aria-hidden','true');
+  document.body.style.overflow='';
+  noCostume.focus();
+}
+if(noCostume) noCostume.addEventListener('click',openPrank);
+if(closePrank) closePrank.addEventListener('click',closeModal);
+if(retryCostume) retryCostume.addEventListener('click',closeModal);
+if(prank){const overlay=prank.querySelector('[data-close]'); if(overlay) overlay.addEventListener('click',closeModal);}
+document.addEventListener('keydown',(event)=>{if(event.key==='Escape'&&prank&&prank.classList.contains('is-open')) closeModal();});
+
+const form=document.getElementById('rsvp');
+const error=document.getElementById('formError');
+const guestNameInput=document.getElementById('guestName');
+if(form){form.addEventListener('submit',(event)=>{
+  event.preventDefault(); error.hidden=true;
+  const guestName=guestNameInput.value.trim();
+  const answer=form.querySelector('input[name="asistencia"]:checked');
+  if(!guestName||!answer){error.textContent='Escribe tu nombre y elige una opción para continuar.'; error.hidden=false; return;}
+  const attendanceText=answer.value==='si'?'Sí voy. Ahí estaré con disfraz 🎭':'No podré ir esta vez.';
+  const message=`¡Hola! Soy ${guestName}. Confirmo para la fiesta de Halloween de este sábado a partir de las 8:00 PM: ${attendanceText} También sé que debo llevar bebida y botana a gusto propio.`;
+  const sanitizedPhone=CONFIG.whatsappNumber.replace(/\D/g,'');
+  const url=sanitizedPhone?`https://wa.me/${sanitizedPhone}?text=${encodeURIComponent(message)}`:`https://api.whatsapp.com/send?text=${encodeURIComponent(message)}`;
+  window.open(url,'_blank','noopener,noreferrer');
+});}
+
+function ambientLightning(){
+  const delay=6500+Math.random()*8500;
+  setTimeout(()=>{
+    lightningBurst(Math.random()>.55?2:1,130);
+    if(Math.random()>.6) triggerGhost();
+    ambientLightning();
+  },delay);
+}
+ambientLightning();
+setTimeout(triggerGhost,4200);
+  </script>
 </body>
 </html>
